@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopsy</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<style>
+    .carousel-item img {
+        height: 85vh;
+        object-fit: fill;
+    }
+
+    .card-img-top {
+        /* display: none; */
+    }
+
+    .card-col-md img {
+        height: 190px;
+    }
+
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid grey;
+        border-radius: 10px;
+        padding: 10px 20px;
+        margin: 10px 0;
+        background-color: #f8f9fa;
+    }
+
+    .product-name {
+        flex: 2;
+    }
+
+    .bill {
+        background-color: #007bff;
+        height: 430px;
+        overflow-y: auto;
+        /* Enable vertical scrolling */
+        padding: 10px;
+    }
+
+    .quantity-controls {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .quantity-controls button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+
+    .quantity-controls input {
+        width: 40px;
+        text-align: center;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .price {
+        flex: 1;
+        text-align: right;
+        font-weight: bold;
+    }
+</style>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $(".card-img-top").hide(); // start hidden
+
+        setInterval(() => {
+            $(".card-img-top").fadeIn(1000);
+        }, 1000);
+
+    });
+</script>
+
+<body>
+    <nav class="navbar n1 navbar-expand-lg bg-primary py-2  fixed-top">
+        <div class="container-fluid nav1">
+            <a class="navbar-brand fw-bold text-white  " style="margin-left:20px;margin-right: 20px ;" href="#">
+                <h4>Shopsy</h3>
+            </a>
+            <nav class="navbar navbar-expand-lg bg-primary py-2">
+                <button type="button" class="btn btn-light" style="margin-right: 30px; position: relative;">
+                    <i class="fas fa-shopping-cart"></i>
+
+                    <!-- Wrapper for badge -->
+                    <div style="display: inline-block; margin-right: 10px; padding-right: -60px;">
+                        <span class="badge rounded-pill bg-danger" id="badge">0</span>
+                    </div>
+                </button>
+                <i class="fa-solid fa-circle-user fa-2xl" style="color: #f4faf9;"></i>
+                <!-- Button trigger modal -->
+                <button type="button" class="btn btn-primary login1" data-bs-toggle="modal"
+                    data-bs-target="#exampleModalLong">
+                    Login
+                </button>
+
+                <!-- Modal -->
+                <div class="modal fade" id="exampleModalLong" tabindex="-1" aria-labelledby="exampleModalLongTitle"
+                    aria-hidden="true" data-bs-backdrop="false" style="background-color: rgb(103, 103, 103,0.5);">
+                    <div class="modal-dialog" style="top:20%">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title text-primary" id="exampleModalLongTitle">
+                                    <span>Login</span>
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+
+                            <div class="modal-body">
+                                <form>
+                                    <div class="form-group">
+                                        <label for="exampleInputPassword1">User Name</label>
+                                        <input type="text" value="" class="form-control username"
+                                            id="exampleInputPassword1" placeholder="User Name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1">Phone no</label>
+                                        <input type="phoneInput" value='' class="form-control userPhone"
+                                            id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Phone no">
+                                        <small id="emailHelp" class="form-text text-muted">We'll never share your email
+                                            with anyone else.</small>
+                                    </div>
+
+
+
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary " id="saveLogin">Save changes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </nav>
+
+    </div>
+    </nav>
+    <nav class="navbar bg-body-tertiary n2 " style="margin-top: 5%;">
+        <div class="container-fluid ">
+            <span class="navbar-brand mb-0 h6 " style="display: inline-flex; font-size: medium;">
+                <a class="nav-link active" aria-current="page" href="#">Home/</a>
+                <a class="nav-link" href="#footer">About</a>
+            </span>
+        </div>
+    </nav>
+
+    </nav>
+    <div class="container-fliud">
+        <div class="row">
+            <div class="col-12 main">
+                <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000"
+                    style="height: 85vh;">
+                    <!-- <div id="carouselExampleCaptions" class="carousel slide data-bs-ride="carousel" data-bs-interval="3000"" style="height: 85vh;"> -->
+                    <div class="carousel-indicators">
+
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0"
+                            class="active " aria-current="true" aria-label="Slide 1"
+                            style="background-color: black;"></button>
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                            aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                            aria-label="Slide 3"></button>
+                    </div>
+                    <div class="carousel-inner" style="height: 100vh;">
+
+                        <div class="carousel-item active">
+                            <img src="woman-8946233_1280.png" class="d-block w-100" alt="...">
+                            <div class="position-absolute top-50 start-50 translate-middle text-center text-white">
+                                <h1 class="fw-bold">Enjoy Your shopping right now!!</h1>
+
+                            </div>
+                            <div class="carousel-caption d-none d-md-block">
+                                <h3>Shopsy</h3>
+
+                                <p>A place to fullfill all your daily need</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item" style="height: 85vh;">
+                            <img src="image1.png" class="d-block w-100" alt="...">
+                            <div class="position-absolute top-50 start-50 translate-middle text-center text-white"
+                                style="background-color:rgb(79, 79, 80);opacity: 60%;">
+                                <h1 class="fw-bold py-2">Enjoy Your shopping right now!!</h1>
+
+                            </div>
+                            <div class="carousel-caption d-none d-md-block">
+                                <h3>Shopsy</h3>
+                                <p>A place to fullfill all your daily need</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="image.png" class="d-block w-100" alt="...">
+                            <div class="position-absolute top-50 start-50 translate-middle text-center text-white">
+                                <h1 class="fw-bold">Enjoy Your shopping right now!!</h1>
+
+                            </div>
+                            <div class="carousel-caption d-none d-md-block">
+                                <h3>Shopsy</h3>
+                                <p>A place to fullfill all your daily need</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+                        data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+
+                <div class="items container-fluid bg-body-tertiary" style="margin-top:5% ;">
+                    <div>
+                        <h3 class="fw-bold text-primary ps-5 bg-body-tertiary">Eatables</h3>
+                    </div>
+                    <div class="row" style=" padding-left: 2%;padding-right: 2%;padding-bottom: 3%;">
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%; margin-left: 2%;">
+                            <img src="https://images.heb.com/is/image/HEBGrocery/001865742" class="card-img-top"
+                                alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Lays</h5>
+                                <p>Lays Chips 226g Pack</p>
+
+                                <p class="card-text fw-bold price">Rs.50/pc</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img src="https://m.media-amazon.com/images/I/812816L+HkL._SL1500_.jpg"
+                                class="card-img-top " style=" height: 190px;" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Amul Milk</h5>
+                                <p>Amul 90-days milk-500ml</p>
+                                <p class="card-text fw-bold price">Rs.35</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img src="https://thvnext.bing.com/th/id/OIP.fS9rl-6_ke6br8RcjdhsxgHaHa?w=194&h=195&c=7&r=0&o=7&cb=12&dpr=1.3&pid=1.7&rm=3"
+                                class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Dairy Milk</h5>
+                                <p>Cadbury family Pack chocolate</p>
+                                <p class="card-text fw-bold price">Rs.100</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img style="height: 190px;width:130px;margin-left: 20%;"
+                                src="data:image/webp;base64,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"
+                                class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Maggie</h5>
+                                <p>Maggie noodles 84g</p>
+                                <p class="card-text fw-bold price">Rs.20</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img src="https://thvnext.bing.com/th/id/OIP.Ljv1ZwtJelfn37Sk8enqugHaHa?w=178&h=180&c=7&r=0&o=7&cb=12&dpr=1.3&pid=1.7&rm=3"
+                                class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Coka Cola</h5>
+                                <p>Carbonate Drink-1L</p>
+                                <p class="card-text fw-bold price">Rs.95</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img src="https://images.heb.com/is/image/HEBGrocery/000377497-1" class="card-img-top"
+                                alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Banana</h5>
+                                <p>Fresh Banana-1dozen-12 bananas</p>
+                                <p class="card-text fw-bold price">Rs.60</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="items container-fluid bg-body-tertiary" style="margin-top:5% ;">
+                    <div>
+                        <h3 class="fw-bold text-primary ps-5 bg-body-tertiary">Trending</h3>
+                    </div>
+                    <div class="row" style=" padding-left: 2%;padding-right: 2%;padding-bottom: 3%;">
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%; margin-left: 2%;">
+                            <img style="height:190px;width:150px;margin-left: 10%;"
+                                src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQqUqD7yLdWB-4wq9jnf2da-Dk6isyEn2KiC3zyI10PsFcHhhZtFVIEAFci0nsOArh_sg8a7Of5PhSVqVpTHiwhh13scWGcfcLUxhLgYEb_TIygQAKELrKzUA"
+                                class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Tide</h5>
+                                <p>Detecgent Pack of 1 Kg</p>
+                                <p class="card-text price"><b>Rs.100</b></p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img style="height:190px;width:150px;margin-left: 10%;"
+                                src="https://m.media-amazon.com/images/I/81g9ux2x8rL._AC_UL480_QL65_.jpg"
+                                class="card-img-top " alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Oswall CBSE class 10</h5>
+                                <p>Oswall PYQ class10</p>
+                                <p class="card-text price"><b>Rs.95</b></p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img src="https://m.media-amazon.com/images/I/71k+vczVn9L._SX522_PIbundle-4,TopRight,0,0_AA522SH20_.jpg"
+                                class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Santoor Soap</h5>
+                                <p>Pack of 4 body soap 125g</p>
+                                <p class="card-text price"><b>Rs.157</b></p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img style="height: 190px;"
+                                src="https://m.media-amazon.com/images/I/81l-V1oC8aL._SX679_.jpg" class="card-img-top"
+                                alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Bread</h5>
+                                <p> English Oven Bread, 400 g</p>
+                                <p class="card-text fw-bold price">Rs.40</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img style="height:190px;width:100px;margin-left: 25%;"
+                                src="https://m.media-amazon.com/images/I/3121w-qLpJL.jpg" class="card-img-top"
+                                alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Navratan Deo</h5>
+                                <p>
+                                    Navaratna Active Deo, 200 g</p>
+                                <p class="card-text fw-bold price">Rs.124</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img style="height:190px;width:120px;margin-left: 25%;"
+                                src="https://m.media-amazon.com/images/I/81IwEzMt+xL._SY741_.jpg" class="card-img-top"
+                                alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">PopCorn Seeds</h5>
+                                <p>Maize Popcorn Seeds, 200g</p>
+                                <p class="card-text fw-bold price">Rs.50</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="container-fluid " style="background-color: #273178">
+                    <div class="row">
+                        <div class="col-12" class="banner">
+                            <img src="https://www.signsworldwide.com/images/detailed/3/Wow-Great-Deals.jpg"
+                                alt="Great Deals" class="img-fluid w-100"
+                                style="object-fit:contain; height: 400px;padding:3%;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="items container-fluid bg-body-tertiary" style="margin-top:5% ;">
+                    <div>
+                        <h3 class="fw-bold text-primary ps-5 bg-body-tertiary">Grocery</h3>
+                    </div>
+                    <div class="row" style=" padding-left: 2%;padding-right: 2%;padding-bottom: 3%;">
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%; margin-left: 2%;">
+                            <img src="https://thvnext.bing.com/th/id/OPAC.I8GP31G4ejErgQ474C474?w=220&h=210&c=17&o=5&cb=12&dpr=1.3&pid=21.1"
+                                class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Rajmah</h5>
+                                <p>Tata Rajmah-1kg</p>
+                                <p class="card-text fw-bold price">Rs.101</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img src="https://thvnext.bing.com/th?id=OPAC.%2bYn9pkt7ESSyHQ474C474&w=220&h=220&c=17&o=5&cb=12&dpr=1.3&pid=21.1"
+                                class="card-img-top " style=" height: 180px;" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Kabooli Chana</h5>
+                                <p>
+                                    Kamooli Chana-1Kg
+                                </p>
+                                <p class="card-text fw-bold price">Rs.163</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img src="https://thvnext.bing.com/th/id/OPAC.4AEhVglJXFPqWQ474C474?w=220&h=210&c=17&o=5&cb=12&dpr=1.3&pid=21.1"
+                                class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Tata Salt</h5>
+                                <p>Tata Salt-1Kg</p>
+                                <p class="card-text fw-bold price">Rs.20/Kg</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img style="height: 180px;"
+                                src="https://thvnext.bing.com/th/id/OPAC.PMpBk6K082z9iA474C474?w=220&h=210&c=17&o=5&cb=12&dpr=1.3&pid=21.1"
+                                class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Soya Chunks</h5>
+                                <p>
+                                    Soya Chunks-1Kg
+                                </p>
+                                <p class="card-text fw-bold price">Rs.250</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img style="height:180px"
+                                src="https://thvnext.bing.com/th/id/OPAC.KfBct096AU00GA474C474?w=220&h=220&c=17&o=5&cb=12&dpr=1.3&pid=21.1"
+                                class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Moong Dal</h5>
+                                <p>Premium Dal-1kg</p>
+                                <p class="card-text fw-bold price">Rs.162</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                        <div class="card col-md" style="width: 18rem; margin-top: 5%;margin-left: 2%;">
+                            <img height=180px
+                                src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTFF1oftiXhgcF8FmeM9vEYfRue1hLM333F3vG4nFJBjsWojl2n8-PPMF8QE0jOhJvo9h1eA1Fn0g2N__rDEpfauFuh61ZVyA4y4OcvqIctJ42gFzSaPnKy1Q"
+                                class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Taza Tea</h5>
+                                <p>Brooke Bond Tea-1kg</p>
+                                <p class="card-text fw-bold price">Rs.250</p>
+                                <a href="#" class="btn btn-primary addcart">Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <footer class="bg-primary" style="height: 230px;" id="footer">
+                    <div>
+                        <h1 style="text-align: center; padding-top: 2%;color: white;">Shopsy</h1>
+                        <p style="text-align: center;color: white;">A place to buy daily needs in your budget</p>
+                        <div style="display: flex; justify-content: center;"> <a
+                                href="https://www.linkedin.com/in/sukhreet-kaur27/" target="_blank">
+                                <i class="fa-brands fa-linkedin fa-2xl" style="color: #f4f5f5;"></i>
+                            </a>
+
+                        </div>
+                    </div>
+
+
+
+            </div>
+
+            <div class="col bg-body-tertiary " id="cart"
+                style="border:1px solid grey;margin-right: 2%;border-radius: 50px;height:80vh">
+                <h1 style="text-align: center;" class="text-primary my-2">Cart</h1>
+                <div style="display: inline-flex;justify-content: center;align-items: center;gap: 80px;">
+                    <p class="ms-3  my-3">Items</p>
+                    <p>Quantity</p>
+                    <p>Price</p>
+                </div>
+                <div class="container bill" style="background-color: #f4f6fa;height:430px;">
+                    <div class="row">
+                        <div class="col">
+
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: inline-flex; gap:20px">
+                    <h4 class="">Total Price:</h4>
+                    <h4 id="cart-total">Rs.0</h4>
+                </div>
+
+                <br>
+                <div style="display: flex; justify-content: center; align-items: center;"> <!-- Button trigger modal -->
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                        Check Out
+                    </button>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="exampleModalLabel">Order Placed</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Your order has been placed the owner will contact you soon!!
+                                    Have a Great shopping!!
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-primary"
+                                        data-bs-dismiss="modal">Close</button>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+</div>
+
+                </div>
+            </div>
+
+            </footer>
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"></script>
+            <script src="script.js"></script>
+            <script src="script1.js"></script>
+
+
+
+</body>
+
+</html>
